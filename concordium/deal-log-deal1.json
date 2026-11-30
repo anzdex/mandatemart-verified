@@ -1,0 +1,19 @@
+{
+  "network": "testnet",
+  "dealIndex": 1,
+  "contractIndex": 13182,
+  "contractSubindex": 0,
+  "buyerBadge": "JyP9UWYa5FwYQK9UqjM8L",
+  "sellerBadge": "JyP9UVT69EScaBujbyjgS",
+  "amountMicroCcd": 100000,
+  "asset": "CCD/testnet",
+  "settlementTxHash": "88a1c32ce97c7c3b9eefd3f216a0ce05b919715637b67cef6a70dc8465efca6c",
+  "receiptHash": "848a6b303121620f0f2bb42f2b8f1ccb2786b62cfc6c97741b8f2f0b59f24b0f",
+  "recordDealTxHash": "7a20caa9b88503e26330ea478277ff7ab592d7b34691ebb6237e35b11d03e0dd",
+  "dealCount": 2,
+  "explorer": {
+    "recordDealTx": "https://ccdexplorer.io/testnet/transaction/7a20caa9b88503e26330ea478277ff7ab592d7b34691ebb6237e35b11d03e0dd",
+    "contract": "https://ccdexplorer.io/testnet/contract/13182/0",
+    "settlementTx": "https://ccdexplorer.io/testnet/transaction/88a1c32ce97c7c3b9eefd3f216a0ce05b919715637b67cef6a70dc8465efca6c"
+  }
+}

@@ -1,0 +1,18 @@
+[package]
+name = "deal-log"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+concordium-std = "11.0"
+
+# Declared (but not default) so the `#![cfg_attr(not(feature = "std"), no_std)]`
+# gate in lib.rs is a known cfg; the wasm build stays no_std.
+[features]
+std = []
+
+[profile.release]
+# cargo-concordium handles the wasm target; keep defaults.

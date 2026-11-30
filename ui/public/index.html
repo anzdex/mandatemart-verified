@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MandateMart — Agent Payments on HSK Chain</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>MandateMart</h1>
+  <p class="sub">Micro-market for agents · HSK Chain testnet (chain 133) · Track 2: Agent Payments &amp; A2A Settlement</p>
+  <div id="hsp-badge" class="badge">HSP status: …</div>
+</header>
+
+<main>
+  <section id="status" class="card">
+    <h2>Network status</h2>
+    <pre id="status-json">Loading…</pre>
+  </section>
+
+  <section id="catalog" class="card">
+    <h2>Seller agent — on-chain address report</h2>
+    <p>Service: <code>address-report</code> · Price: <strong>0.10 mUSDC</strong> · Data: real HSK testnet RPC (balance, tx count, last 5 tx). No API key, no LLM.</p>
+    <p>Policy (buyer): max <strong>0.50 mUSDC</strong> per transaction, max <strong>5.00 mUSDC</strong> per day. <span id="spent-today"></span></p>
+    <label>HSK address to report on
+      <input id="buy-address" type="text" size="46" placeholder="0x…" value="0xcFe4f9aAE2B99E6F7e3299e0702c82781046510c">
+    </label>
+    <button id="buy-btn">Buy report (full mandate flow)</button>
+    <button id="x402-btn">Buy via x402 (402 → X-PAYMENT)</button>
+    <div id="buy-result"></div>
+  </section>
+
+  <section id="mandate" class="card">
+    <h2>Mandate inspector</h2>
+    <p>Paste a <code>cart_mandate_id</code> to query its status (HSP-style <code>cart_mandate_id</code> / <code>flow_id</code> query).</p>
+    <input id="mandate-id" type="text" size="70" placeholder="0x…">
+    <button id="mandate-btn">Query mandate</button>
+    <pre id="mandate-json"></pre>
+  </section>
+
+  <section id="ledger" class="card">
+    <h2>Payment ledger (on-chain receipts)</h2>
+    <button id="refresh-ledger">Refresh ledger</button>
+    <div id="ledger-list">Loading…</div>
+  </section>
+
+  <section id="about" class="card">
+    <h2>How it works</h2>
+    <ol>
+      <li>Buyer discovers the Seller via its <a href="/api/agent-card">Agent Card</a> (A2A) and requests an offer (<code>message/send</code>).</li>
+      <li>Seller returns a <strong>Cart Mandate</strong> (EIP-712, seller-signed): service, price 0.10 mUSDC, 10-min validity.</li>
+      <li>Buyer checks the spending policy (cap 0.50/tx, 5.00/day, allowlisted seller) and signs a <strong>Payment Mandate</strong> (EIP-3009 <code>transferWithAuthorization</code> for MockUSDC).</li>
+      <li>The <strong>Mandate Gateway</strong> verifies both mandates, executes the EIP-3009 transfer on HSK testnet (relayer pays gas), and writes a <strong>Receipt</strong> to the <code>MandateReceipt</code> contract.</li>
+      <li>Seller delivers the on-chain address report. Every step links to the testnet explorer.</li>
+    </ol>
+    <p><strong>Honest limits:</strong> the payment token is <em>MockUSDC</em> deployed by us — there is no canonical USDC on HSK testnet. The HSP Merchant Gateway client is env-gated: until HashKey issues <code>app_key</code>/<code>app_secret</code>, the gateway runs in local mode with the identical mandate scheme, labelled as such. No LLM is used anywhere.</p>
+    <p>Contracts: <span id="contract-links"></span></p>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

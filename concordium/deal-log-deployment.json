@@ -1,0 +1,21 @@
+{
+  "network": "testnet",
+  "account": "3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP",
+  "wasmSha256": "43122be5954dd6a888eddea360016d1ea1af5da215f2cfb31fb28f7bb2b4b402",
+  "wasmBytes": 25710,
+  "moduleRef": "43122be5954dd6a888eddea360016d1ea1af5da215f2cfb31fb28f7bb2b4b402",
+  "deployTxHash": "9582948c7229e7ea9418a162b90cae4ab2f87da41074ce29f286d13b4a948c57",
+  "contractIndex": 13182,
+  "contractSubindex": 0,
+  "initTxHash": "ab21377d5fda9778522e6b8673319ff0ae51b43795de13f0ab44779b57bfde2b",
+  "recordDealTxHash": "8594da71954605cda3990d50dfcfd77f45d4455093f7bde935f923b8fd2e9d15",
+  "recordDealReceiptHash": "991bfc05e97fb1c67d120b81c401f3a7368f4d7072435bf53efa43e6c55ec77b",
+  "dealCount": 1,
+  "explorer": {
+    "deployTx": "https://ccdexplorer.io/testnet/transaction/9582948c7229e7ea9418a162b90cae4ab2f87da41074ce29f286d13b4a948c57",
+    "initTx": "https://ccdexplorer.io/testnet/transaction/ab21377d5fda9778522e6b8673319ff0ae51b43795de13f0ab44779b57bfde2b",
+    "recordDealTx": "https://ccdexplorer.io/testnet/transaction/8594da71954605cda3990d50dfcfd77f45d4455093f7bde935f923b8fd2e9d15",
+    "contract": "https://ccdexplorer.io/testnet/contract/13182/0",
+    "module": "https://ccdexplorer.io/testnet/module/43122be5954dd6a888eddea360016d1ea1af5da215f2cfb31fb28f7bb2b4b402"
+  }
+}

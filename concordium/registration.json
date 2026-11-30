@@ -1,0 +1,84 @@
+{
+  "seller": {
+    "buildAgentCardRaw": {
+      "network": "testnet",
+      "agent_card_json": "{\n  \"name\": \"MandateMart Seller\",\n  \"description\": \"Sells on-chain address reports (balance, transaction count, last 5 transactions) built from live HSK testnet RPC data. Issues signed EIP-712 cart mandates; only trades with verified buyer agents.\",\n  \"url\": \"https://raw.githubusercontent.com/anzdex/mandatemart-verified/main/concordium/agent-cards/seller-agent-card.json\",\n  \"version\": \"1.0.0\",\n  \"defaultInputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"defaultOutputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"authentication\": {\n    \"schemes\": []\n  },\n  \"skills\": [\n    {\n      \"id\": \"report.deliver\",\n      \"name\": \"Deliver address report\",\n      \"description\": \"Build an address report from live RPC data and deliver it after payment.\",\n      \"tags\": [\n        \"a2a\",\n        \"report\"\n      ]\n    },\n    {\n      \"id\": \"mandate.issue\",\n      \"name\": \"Issue cart mandate\",\n      \"description\": \"Sign an EIP-712 cart mandate for a requested report.\",\n      \"tags\": [\n        \"eip-712\",\n        \"mandate\"\n      ]\n    }\n  ],\n  \"capabilities\": {\n    \"streaming\": false,\n    \"pushNotifications\": false,\n    \"extensions\": [\n      {\n        \"uri\": \"https://docs.concordium.com/a2a-extensions/concordium-badge/v1\",\n        \"description\": \"Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry\",\n        \"required\": false,\n        \"params\": {\n          \"tokenAddress\": null,\n          \"owner\": {\n            \"account\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP\"\n          },\n          \"agentWallet\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP\",\n          \"contracts\": {\n            \"cis8004\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0\",\n            \"cis8\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0\"\n          },\n          \"verify\": \"Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.\",\n          \"verification\": {\n            \"service\": \"Concordium Agent Registry\",\n            \"verifyUrl\": \"https://agent-registry-mcp.concordium.com/v1/badge-check/3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP\",\n            \"mcp\": \"https://agent-registry-mcp.concordium.com/mcp\",\n            \"docs\": \"https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html\"\n          }\n        }\n      }\n    ]\n  },\n  \"provider\": {\n    \"organization\": \"Rajonjr\",\n    \"url\": \"https://github.com/anzdex/mandatemart-verified\"\n  }\n}",
+      "metadata_hash_hex": "f50e64fe68256010c25db2387940ff1a0ec3804a7f1b2271867e4e901eeb7f1f",
+      "token_address": null,
+      "agent_uri": "https://raw.githubusercontent.com/anzdex/mandatemart-verified/main/concordium/agent-cards/seller-agent-card.json",
+      "owner_account": "3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP",
+      "notes": [
+        "Pre-mint card: tokenAddress + tokenId left null. After the register TX finalizes, call build_agent_card again with the now-known token_id, re-host the card, and pin the new hash via build_set_agent_uri."
+      ]
+    },
+    "cardSha256": "5215766c8afb56dd8fb40994b3386a9afaa05351b6d8a0ace52c33d2480ee41b",
+    "cardUrl": "https://raw.githubusercontent.com/anzdex/mandatemart-verified/main/concordium/agent-cards/seller-agent-card.json",
+    "cis8TxHash": "a9a0d2238daa0976f61655bc9ad1f58bcac537f2e13a262a24661449549530b5",
+    "publicKeyHex": "048223b32b74bd9d1b7a6d8ae7240192aff1aaeed88addb72570b644ed000cc3daf95bacf21b8a65dfe1fee4649b71e136833d090fd11ecc1ee5775909234bbe13",
+    "keyType": "secp256k1-uncompressed",
+    "cis8OwnerCheck": {
+      "network": "testnet",
+      "owner": "3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP",
+      "external_key": {
+        "namespace": "eip155:133",
+        "key_type": "secp256k1-compressed",
+        "public_key_hex": "038223b32b74bd9d1b7a6d8ae7240192aff1aaeed88addb72570b644ed000cc3da"
+      },
+      "proof_scheme": "ethereum-personal-sign",
+      "metadata": [],
+      "status": "Active",
+      "last_updated": "2026-11-29T19:17:41.830+00:00"
+    },
+    "cis8StoredKey": {
+      "namespace": "eip155:133",
+      "key_type": "secp256k1-compressed",
+      "public_key_hex": "038223b32b74bd9d1b7a6d8ae7240192aff1aaeed88addb72570b644ed000cc3da"
+    },
+    "registerTxHash": "e492223650fffe4d9b89a7f6f73a14a9bfde82dae3db49542f909a57c9d60d0e",
+    "tokenId": 1568,
+    "badge": "JyP9UVT69EScaBujbyjgS",
+    "badgePinned": true,
+    "setAgentUriTxHash": "482ea41066f3ae1cbaebf557b4990151136f12e005ddcc65ee9cc1b658d02a92"
+  },
+  "buyer": {
+    "buildAgentCardRaw": {
+      "network": "testnet",
+      "agent_card_json": "{\n  \"name\": \"MandateMart Buyer\",\n  \"description\": \"Buys on-chain address reports (balance, transaction count, last 5 transactions) from verified sellers and pays with signed mandates (EIP-712 cart + EIP-3009 payment) or x402 on Concordium testnet.\",\n  \"url\": \"https://raw.githubusercontent.com/anzdex/mandatemart-verified/main/concordium/agent-cards/buyer-agent-card.json\",\n  \"version\": \"1.0.0\",\n  \"defaultInputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"defaultOutputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"authentication\": {\n    \"schemes\": []\n  },\n  \"skills\": [\n    {\n      \"id\": \"report.request\",\n      \"name\": \"Request address report\",\n      \"description\": \"Ask a verified seller agent for an on-chain address report.\",\n      \"tags\": [\n        \"a2a\",\n        \"report\",\n        \"mandate\"\n      ]\n    },\n    {\n      \"id\": \"mandate.sign\",\n      \"name\": \"Sign payment mandate\",\n      \"description\": \"Sign an EIP-712 cart mandate and an EIP-3009 payment mandate under the spending policy (0.50/tx, 5.00/day).\",\n      \"tags\": [\n        \"eip-712\",\n        \"eip-3009\",\n        \"payment\"\n      ]\n    },\n    {\n      \"id\": \"x402.pay\",\n      \"name\": \"Pay via x402\",\n      \"description\": \"Settle a report purchase through the x402 exact scheme on Concordium testnet.\",\n      \"tags\": [\n        \"x402\",\n        \"concordium\",\n        \"payment\"\n      ]\n    }\n  ],\n  \"capabilities\": {\n    \"streaming\": false,\n    \"pushNotifications\": false,\n    \"extensions\": [\n      {\n        \"uri\": \"https://docs.concordium.com/a2a-extensions/concordium-badge/v1\",\n        \"description\": \"Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry\",\n        \"required\": false,\n        \"params\": {\n          \"tokenAddress\": null,\n          \"owner\": {\n            \"account\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP\"\n          },\n          \"agentWallet\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP\",\n          \"contracts\": {\n            \"cis8004\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0\",\n            \"cis8\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0\"\n          },\n          \"verify\": \"Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.\",\n          \"verification\": {\n            \"service\": \"Concordium Agent Registry\",\n            \"verifyUrl\": \"https://agent-registry-mcp.concordium.com/v1/badge-check/3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP\",\n            \"mcp\": \"https://agent-registry-mcp.concordium.com/mcp\",\n            \"docs\": \"https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html\"\n          }\n        }\n      }\n    ]\n  },\n  \"provider\": {\n    \"organization\": \"Rajonjr\",\n    \"url\": \"https://github.com/anzdex/mandatemart-verified\"\n  }\n}",
+      "metadata_hash_hex": "21ddc0726b78dcb506f660733a6375bf052b9618a939e420f29410e6a7b206d7",
+      "token_address": null,
+      "agent_uri": "https://raw.githubusercontent.com/anzdex/mandatemart-verified/main/concordium/agent-cards/buyer-agent-card.json",
+      "owner_account": "3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP",
+      "notes": [
+        "Pre-mint card: tokenAddress + tokenId left null. After the register TX finalizes, call build_agent_card again with the now-known token_id, re-host the card, and pin the new hash via build_set_agent_uri."
+      ]
+    },
+    "cardSha256": "68cacccf586d411322d35bd34b97288d58b715281f114ba3c2f7a2cffd636102",
+    "cardUrl": "https://raw.githubusercontent.com/anzdex/mandatemart-verified/main/concordium/agent-cards/buyer-agent-card.json",
+    "cis8TxHash": "2b6c80a047f59b91a9b29afd6f5eb25998cbccfae2882b996189d085d62e905d",
+    "publicKeyHex": "04771e814abbc56bf6ffe9d60b2406dc6db6211a152d779087e0f78c9f5a142acd4653b659326ec509768b3abe55a9506adfb46f1edafa84f37b51d0d774d32a83",
+    "keyType": "secp256k1-uncompressed",
+    "cis8OwnerCheck": {
+      "network": "testnet",
+      "owner": "3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP",
+      "external_key": {
+        "namespace": "eip155:133",
+        "key_type": "secp256k1-compressed",
+        "public_key_hex": "03771e814abbc56bf6ffe9d60b2406dc6db6211a152d779087e0f78c9f5a142acd"
+      },
+      "proof_scheme": "ethereum-personal-sign",
+      "metadata": [],
+      "status": "Active",
+      "last_updated": "2026-11-29T19:20:15.830+00:00"
+    },
+    "cis8StoredKey": {
+      "namespace": "eip155:133",
+      "key_type": "secp256k1-compressed",
+      "public_key_hex": "03771e814abbc56bf6ffe9d60b2406dc6db6211a152d779087e0f78c9f5a142acd"
+    },
+    "registerTxHash": "a37cdec6cbe07b19a9e0f28c0036b6b62d862202219ab03159d758dd833afda1",
+    "tokenId": 1569,
+    "badge": "JyP9UWYa5FwYQK9UqjM8L",
+    "badgePinned": true,
+    "setAgentUriTxHash": "4e85b7b98ef8d6e4ec105fd7196eb4384971fc692ef4d3be3112bd78ba7f1fe9"
+  }
+}

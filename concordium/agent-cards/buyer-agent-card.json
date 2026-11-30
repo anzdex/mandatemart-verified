@@ -1,0 +1,88 @@
+{
+  "name": "MandateMart Buyer",
+  "description": "Buys on-chain address reports (balance, transaction count, last 5 transactions) from verified sellers and pays with signed mandates (EIP-712 cart + EIP-3009 payment) or x402 on Concordium testnet.",
+  "url": "https://raw.githubusercontent.com/anzdex/mandatemart-verified/main/concordium/agent-cards/buyer-agent-card.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "report.request",
+      "name": "Request address report",
+      "description": "Ask a verified seller agent for an on-chain address report.",
+      "tags": [
+        "a2a",
+        "report",
+        "mandate"
+      ]
+    },
+    {
+      "id": "mandate.sign",
+      "name": "Sign payment mandate",
+      "description": "Sign an EIP-712 cart mandate and an EIP-3009 payment mandate under the spending policy (0.50/tx, 5.00/day).",
+      "tags": [
+        "eip-712",
+        "eip-3009",
+        "payment"
+      ]
+    },
+    {
+      "id": "x402.pay",
+      "name": "Pay via x402",
+      "description": "Settle a report purchase through the x402 exact scheme on Concordium testnet.",
+      "tags": [
+        "x402",
+        "concordium",
+        "payment"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9UWYa5FwYQK9UqjM8L",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UWYa5FwYQK9UqjM8L",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "provider": {
+    "organization": "Rajonjr",
+    "url": "https://github.com/anzdex/mandatemart-verified"
+  },
+  "registrations": [
+    {
+      "agentId": 1569,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

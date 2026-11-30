@@ -1,0 +1,52 @@
+{
+  "token_id": 1569,
+  "token_address": "JyP9UWYa5FwYQK9UqjM8L",
+  "agent_uri": "https://raw.githubusercontent.com/anzdex/mandatemart-verified/main/concordium/agent-cards/buyer-agent-card.json",
+  "http_status": 404,
+  "card_sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+  "on_chain": {
+    "owner_account": "3gT8k6wHtpHUn6bE3bh7LTSecTLUvn456Fg9kv7xkT7F3mzELP",
+    "status": "Active",
+    "agent_uri": "https://raw.githubusercontent.com/anzdex/mandatemart-verified/main/concordium/agent-cards/buyer-agent-card.json",
+    "metadata_hash_hex": "68cacccf586d411322d35bd34b97288d58b715281f114ba3c2f7a2cffd636102"
+  },
+  "checks": {
+    "on_chain_agent_found": true,
+    "status_active": true,
+    "has_agent_uri": true,
+    "card_fetched": false,
+    "hash_matches_on_chain": false,
+    "badge_present": false
+  },
+  "badge_valid": false,
+  "issues": [
+    {
+      "severity": "error",
+      "field": "card_fetch",
+      "message": "card URL did not return HTTP 200",
+      "expected": "200",
+      "actual": "404"
+    },
+    {
+      "severity": "error",
+      "field": "metadata_hash",
+      "message": "card SHA-256 does not match the on-chain metadata_hash",
+      "expected": "68cacccf586d411322d35bd34b97288d58b715281f114ba3c2f7a2cffd636102",
+      "actual": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed"
+    },
+    {
+      "severity": "error",
+      "field": "card",
+      "message": "card is not valid JSON",
+      "expected": "a JSON object with a `concordium` block"
+    }
+  ],
+  "network": "testnet",
+  "expected": {
+    "chain": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+    "contracts": {
+      "cis8004": "12802,0",
+      "cis8": "12801,0"
+    }
+  }
+}

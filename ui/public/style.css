@@ -1,0 +1,14 @@
+body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 0 auto; padding: 1rem; background: #0f172a; color: #e2e8f0; }
+a { color: #7dd3fc; }
+h1 { margin-bottom: 0; }
+.sub { color: #94a3b8; margin-top: 0.2rem; }
+.badge { display: inline-block; padding: 0.3rem 0.7rem; border-radius: 999px; background: #b45309; color: #fff; font-size: 0.85rem; margin: 0.5rem 0; }
+.badge.live { background: #15803d; }
+.card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1rem; margin: 1rem 0; }
+pre { background: #020617; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-size: 0.8rem; }
+input[type=text] { background: #020617; color: #e2e8f0; border: 1px solid #475569; border-radius: 6px; padding: 0.4rem; margin: 0.3rem 0; }
+button { background: #0369a1; color: #fff; border: none; border-radius: 6px; padding: 0.5rem 1rem; cursor: pointer; margin: 0.3rem 0.3rem 0.3rem 0; }
+button:hover { background: #0284c7; }
+code { background: #020617; padding: 0.1rem 0.3rem; border-radius: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+td, th { border: 1px solid #334155; padding: 0.35rem 0.5rem; text-align: left; }
